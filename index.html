@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Controle de despesas pessoal, simples e premium. Seus dados ficam salvos apenas no seu navegador.">
+<title>Controle de Despesas</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💰</text></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-icon" aria-hidden="true">💰</span><div><strong>Controle de Despesas</strong><small>Seu dinheiro, organizado</small></div></div>
+  <div class="top-actions">
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Alternar tema claro e escuro" title="Tema claro/escuro">🌙</button>
+    <button class="btn btn-primary" id="newExpenseBtn" type="button">＋ Lançar gasto</button>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero" aria-label="Resumo do mês">
+    <div class="month-nav">
+      <button class="icon-btn ghost" id="prevMonthBtn" type="button" aria-label="Mês anterior">‹</button>
+      <div><small>Resumo de</small><h1 id="monthTitle">—</h1></div>
+      <button class="icon-btn ghost" id="nextMonthBtn" type="button" aria-label="Próximo mês">›</button>
+    </div>
+    <div class="hero-total"><small>Total do mês</small><strong id="monthTotal">R$ 0,00</strong><span id="monthCount">Nenhum lançamento</span></div>
+    <div class="paid-bar" aria-hidden="true"><span id="paidBarFill"></span></div>
+    <div class="hero-stats">
+      <div><small>✅ Pago</small><strong id="paidTotal">R$ 0,00</strong></div>
+      <div><small>⏳ A pagar</small><strong id="pendingTotal">R$ 0,00</strong></div>
+      <div><small>📅 Média por dia</small><strong id="dailyAverage">R$ 0,00</strong></div>
+    </div>
+  </section>
+
+  <section class="grid">
+    <article class="card">
+      <div class="card-head"><h2>Por categoria</h2><button class="link-btn" id="clearFilterBtn" type="button" hidden>Limpar filtro</button></div>
+      <div id="categoryChart" class="category-chart"></div>
+      <p class="hint">Toque numa categoria para filtrar a lista.</p>
+    </article>
+
+    <article class="card">
+      <div class="card-head"><h2>Orçamento do mês</h2></div>
+      <div id="budgetList" class="budget-list"></div>
+      <form id="budgetForm" class="budget-form">
+        <label>Categoria
+          <select id="budgetCategory"></select>
+        </label>
+        <label>Limite (R$)
+          <input id="budgetAmount" inputmode="decimal" placeholder="Ex.: 800,00" autocomplete="off">
+        </label>
+        <button class="btn btn-secondary" type="submit">Definir</button>
+      </form>
+      <p class="hint">Deixe o limite vazio e toque em Definir para remover o orçamento da categoria.</p>
+    </article>
+  </section>
+
+  <section class="card list-card">
+    <div class="card-head list-head">
+      <h2>Lançamentos</h2>
+      <label class="search"><span aria-hidden="true">🔎</span><input id="searchInput" type="search" placeholder="Buscar gasto..." aria-label="Buscar gasto"></label>
+    </div>
+    <div id="expenseList"></div>
+    <div id="emptyState" class="empty" hidden>
+      <div class="empty-icon" aria-hidden="true">🧾</div>
+      <h3>Nada por aqui ainda</h3>
+      <p>Lance seu primeiro gasto ou carregue dados de exemplo para conhecer o app.</p>
+      <div class="empty-actions">
+        <button class="btn btn-primary" id="emptyNewBtn" type="button">Lançar gasto</button>
+        <button class="btn btn-secondary" id="sampleBtn" type="button">Carregar exemplo</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card tools-card">
+    <h2>Seus dados</h2>
+    <p>Os lançamentos ficam salvos <strong>somente neste navegador</strong> (localStorage). Nada é enviado para servidor nenhum.</p>
+    <div class="tools">
+      <button class="btn btn-secondary" id="exportCsvBtn" type="button">Exportar CSV</button>
+      <button class="btn btn-secondary" id="exportJsonBtn" type="button">Exportar backup JSON</button>
+      <label class="btn btn-secondary file-label">Importar backup JSON<input id="importJsonInput" type="file" accept="application/json,.json" hidden></label>
+      <button class="btn btn-secondary" id="sampleBtn2" type="button">Dados de exemplo</button>
+      <button class="btn btn-danger" id="clearAllBtn" type="button">Apagar tudo</button>
+    </div>
+  </section>
+
+  <footer>Feito para abrir, lançar e seguir o dia. 💚</footer>
+</main>
+
+<button class="fab" id="fabBtn" type="button" aria-label="Lançar gasto">＋</button>
+
+<dialog id="expenseDialog" aria-labelledby="dialogTitle">
+  <form id="expenseForm" method="dialog">
+    <div class="dialog-head"><h2 id="dialogTitle">Lançar gasto</h2><button class="icon-btn" id="closeDialogBtn" type="button" aria-label="Fechar">✕</button></div>
+    <input type="hidden" id="expenseId">
+    <label>Valor (R$) *
+      <input id="expenseAmount" inputmode="decimal" placeholder="Ex.: 42,90" required autocomplete="off">
+    </label>
+    <label>Descrição *
+      <input id="expenseDescription" maxlength="120" placeholder="Ex.: Mercado, Uber, conta de luz..." required autocomplete="off">
+    </label>
+    <div class="form-grid">
+      <label>Categoria
+        <select id="expenseCategory"></select>
+      </label>
+      <label>Forma de pagamento
+        <select id="expensePayment"></select>
+      </label>
+    </div>
+    <label>Data *
+      <input id="expenseDate" type="date" required>
+    </label>
+    <div class="date-shortcuts">
+      <button type="button" data-date-offset="-1">Ontem</button>
+      <button type="button" data-date-offset="0">Hoje</button>
+      <button type="button" data-date-offset="1">Amanhã</button>
+    </div>
+    <label class="check-row"><input id="expensePaid" type="checkbox"> Já está pago</label>
+    <p class="hint" id="paidHint">Data futura entra automaticamente como “a pagar”.</p>
+    <div class="dialog-actions">
+      <button class="btn btn-danger" id="deleteExpenseBtn" type="button" hidden>Apagar</button>
+      <span class="spacer"></span>
+      <button class="btn btn-secondary" id="cancelDialogBtn" type="button">Cancelar</button>
+      <button class="btn btn-primary" type="submit">Salvar</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
