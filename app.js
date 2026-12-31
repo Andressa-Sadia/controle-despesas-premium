@@ -2,10 +2,10 @@
 
 const STORAGE_KEY = "controle-despesas-premium:v1";
 const CATEGORIES = ["Alimentação","Transporte","Moradia","Contas","Saúde","Lazer","Compras","Outros"];
-const CATEGORY_ICONS = {"Alimentação":"🍽️","Transporte":"🚌","Moradia":"🏠","Contas":"🧾","Saúde":"💊","Lazer":"🎬","Compras":"🛍️","Outros":"✨"};
+const CATEGORY_ICONS = {"Alimentação": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 3v7a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3\"/><path d=\"M6 3v18\"/><path d=\"M18 3c-1.7 1.2-2.5 3.4-2.5 6 0 2 1 3 2.5 3v9\"/></svg>", "Transporte": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 16 6.5 8.5A2 2 0 0 1 8.5 7h7a2 2 0 0 1 2 1.5L19 16\"/><path d=\"M4 16h16v3h-2.5\"/><path d=\"M4 19h2.5\"/><circle cx=\"7.5\" cy=\"17.5\" r=\"1.6\"/><circle cx=\"16.5\" cy=\"17.5\" r=\"1.6\"/><path d=\"M9.1 17.5h5.8\"/></svg>", "Moradia": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m3 11 9-7 9 7\"/><path d=\"M5.5 9.5V21h13V9.5\"/><path d=\"M9.5 21v-6h5v6\"/></svg>", "Contas": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 2h12v20l-2-1.5L14 22l-2-1.5L10 22l-2-1.5L6 22z\"/><path d=\"M9 7h6M9 11h6M9 15h4\"/></svg>", "Saúde": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 21s-7.5-4.6-9.3-9A5.2 5.2 0 0 1 12 6.2 5.2 5.2 0 0 1 21.3 12C19.5 16.4 12 21 12 21z\"/><path d=\"M12 8v6M9 11h6\"/></svg>", "Lazer": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"3\"/><path d=\"m10 9.5 5 2.5-5 2.5z\"/></svg>", "Compras": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 8h14l-1.2 12a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z\"/><path d=\"M8.5 10V6a3.5 3.5 0 0 1 7 0v4\"/></svg>", "Outros": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z\"/><path d=\"M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z\"/></svg>"};
 const PAYMENTS = ["Pix","Cartão","Dinheiro","Boleto","Outro"];
 const INCOME_CATEGORIES = ["Salário","Freelance","Vendas","Reembolso","Outros"];
-const INCOME_ICONS = {"Salário":"💼","Freelance":"🧑‍💻","Vendas":"🏷️","Reembolso":"↩️","Outros":"💰"};
+const INCOME_ICONS = {"Salário": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"6\" width=\"18\" height=\"13\" rx=\"3\"/><path d=\"M3 10h18\"/><circle cx=\"16.8\" cy=\"14.5\" r=\"1\"/></svg>", "Freelance": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"4.5\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M2 20h20M10 9l-2 2 2 2M14 9l2 2-2 2\"/></svg>", "Vendas": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z\"/><circle cx=\"8\" cy=\"8\" r=\"1.6\"/></svg>", "Reembolso": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 5v6h6\"/><path d=\"M4.5 11a8 8 0 1 1-1 5\"/><path d=\"M12 8v5l3 2\"/></svg>", "Outros": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 6.5v11M15 8.5c-.7-1-1.7-1.4-3-1.4-1.7 0-3 .9-3 2.2 0 3 6.2 1.6 6.2 4.3 0 1.4-1.4 2.3-3.2 2.3-1.4 0-2.6-.6-3.3-1.7\"/></svg>"};
 
 const $ = (id) => document.getElementById(id);
 const els = {
@@ -140,9 +140,10 @@ function render(){
   $("donutFg").style.strokeDashoffset=String(326.7*(1-pctPaid/100));
   $("monthView").hidden=viewMode!=="month";
   $("dashboardView").hidden=viewMode!=="dashboard";
-  $("viewMonthBtn").classList.toggle("active",viewMode==="month");
-  $("viewDashBtn").classList.toggle("active",viewMode==="dashboard");
+  $("receitasView").hidden=viewMode!=="receitas";
+  document.querySelectorAll("[data-nav]").forEach(b=>b.classList.toggle("active",b.dataset.nav===viewMode));
   if(viewMode==="dashboard") renderDashboard();
+  if(viewMode==="receitas") renderReceitas(incomes,incomeTotal,received);
 
   renderCategories(expenses,total);
   renderBudgets(expenses);
@@ -154,6 +155,25 @@ function categoryTotals(expenses){
   expenses.forEach(e=>{ map[e.category]+=e.amountCents; });
   return map;
 }
+function renderReceitas(incomes,incomeTotal,received){
+  const pending=incomeTotal-received;
+  $("recTotal").textContent=money(incomeTotal);
+  $("recReceived").textContent=money(received);
+  $("recPending").textContent=money(pending);
+  const all=[...state.incomes].sort((a,b)=>a.date.localeCompare(b.date));
+  const rows=all.filter(e=>!e.received || e.date.slice(0,7)===currentMonth);
+  $("receitasList").innerHTML=rows.length ? rows.map(e=>`
+    <article class="expense income" data-id="${escapeHtml(e.id)}">
+      <div class="cat-icon" data-cat="${escapeHtml(e.category)}" data-kind="income" aria-hidden="true">${INCOME_ICONS[e.category]}</div>
+      <div class="expense-main"><strong>${escapeHtml(e.description)}</strong>
+      <div class="expense-meta"><span>${escapeHtml(e.category)}</span><span>·</span><span>${parseDateKey(e.date).toLocaleDateString("pt-BR")}</span>${dueBadge({...e,kind:"income"})}</div></div>
+      <div class="expense-side"><span class="amount">+ ${money(e.amountCents)}</span>
+      <span class="row-actions">${e.received?"":`<button type="button" class="mini-btn pay" data-rec-pay="${escapeHtml(e.id)}">✓ Receber</button>`}<button type="button" class="mini-btn" data-rec-edit="${escapeHtml(e.id)}">Editar</button></span></div>
+    </article>`).join("") : '<p class="hint">Nenhuma receita neste mês e nada a receber. Toque em ＋ Receita para lançar.</p>';
+  $("receitasList").querySelectorAll("[data-rec-pay]").forEach(b=>b.addEventListener("click",()=>markPaid(b.dataset.recPay,"income")));
+  $("receitasList").querySelectorAll("[data-rec-edit]").forEach(b=>b.addEventListener("click",()=>openDialog(b.dataset.recEdit,"income")));
+}
+
 function renderCategories(expenses,total){
   const totals=categoryTotals(expenses);
   const rows=CATEGORIES.filter(c=>totals[c]>0).sort((a,b)=>totals[b]-totals[a]);
@@ -164,7 +184,7 @@ function renderCategories(expenses,total){
   els.categoryChart.innerHTML=rows.map(cat=>{
     const pct=total ? Math.round(totals[cat]/total*100) : 0;
     return `<button type="button" class="category-row ${activeCategory===cat?"active":""}" data-category="${escapeHtml(cat)}" aria-pressed="${activeCategory===cat}">
-      <span class="category-meta"><span><span class="cat-chip">${CATEGORY_ICONS[cat]}</span>${escapeHtml(cat)}<span class="pct-badge">${pct}%</span></span><span>${money(totals[cat])}</span></span>
+      <span class="category-meta"><span><span class="cat-chip" data-cat="${escapeHtml(cat)}">${CATEGORY_ICONS[cat]}</span>${escapeHtml(cat)}<span class="pct-badge">${pct}%</span></span><span>${money(totals[cat])}</span></span>
       <span class="bar"><span style="width:${pct}%"></span></span>
     </button>`;
   }).join("");
@@ -189,7 +209,7 @@ function renderBudgets(expenses){
     const pct=Math.min(100,Math.round(spent/limit*100));
     const over=spent>limit;
     return `<div class="budget-row">
-      <div class="category-meta"><span>${CATEGORY_ICONS[cat]} ${escapeHtml(cat)}</span><span>${money(spent)} de ${money(limit)}</span></div>
+      <div class="category-meta"><span><span class="cat-chip" data-cat="${escapeHtml(cat)}">${CATEGORY_ICONS[cat]}</span>${escapeHtml(cat)}</span><span>${money(spent)} de ${money(limit)}</span></div>
       <div class="bar ${over?"over":""}"><span style="width:${pct}%"></span></div>
       <p class="hint">${over ? `⚠️ Passou ${money(spent-limit)} do limite` : `Restam ${money(limit-spent)} (${pct}% usado)`}</p>
     </div>`;
@@ -233,7 +253,7 @@ function renderList(){
     const label=parseDateKey(date).toLocaleDateString("pt-BR",{weekday:"short",day:"2-digit",month:"short"});
     return `<div class="day-title">${escapeHtml(label)}</div>` + items.map(e=>`
       <article class="expense ${e.kind}" data-id="${escapeHtml(e.id)}" data-kind="${e.kind}">
-        <div class="cat-icon" aria-hidden="true">${e.kind==="income" ? INCOME_ICONS[e.category] : CATEGORY_ICONS[e.category]}</div>
+        <div class="cat-icon" data-cat="${escapeHtml(e.category)}" data-kind="${e.kind}" aria-hidden="true">${e.kind==="income" ? INCOME_ICONS[e.category] : CATEGORY_ICONS[e.category]}</div>
         <div class="expense-main">
           <strong>${escapeHtml(e.description)}</strong>
           <div class="expense-meta"><span>${escapeHtml(e.category)}</span><span>·</span><span>${escapeHtml(e.paymentMethod)}</span>${dueBadge(e)}</div>
@@ -378,8 +398,11 @@ function init(){
   $("fabBtn").addEventListener("click",()=>openDialog());
   $("fabIncomeBtn").addEventListener("click",()=>openDialog(null,"income"));
   els.entryType.addEventListener("change",syncEntryType);
-  $("viewMonthBtn").addEventListener("click",()=>{ viewMode="month"; render(); });
-  $("viewDashBtn").addEventListener("click",()=>{ viewMode="dashboard"; render(); });
+  document.querySelectorAll("[data-nav]").forEach(b=>b.addEventListener("click",()=>{
+    if(b.dataset.nav==="lancar"){ openDialog(); return; }
+    viewMode=b.dataset.nav; render(); window.scrollTo({top:0,behavior:"smooth"});
+  }));
+  $("recNewBtn").addEventListener("click",()=>openDialog(null,"income"));
   document.querySelectorAll("[data-period]").forEach(btn=>btn.addEventListener("click",()=>{
     dashPeriod=Number(btn.dataset.period);
     document.querySelectorAll("[data-period]").forEach(b=>b.classList.toggle("active",b===btn));
@@ -520,7 +543,7 @@ function renderDashboard(){
   const catRows=CATEGORIES.filter(c=>catTotals[c]>0).sort((a,b)=>catTotals[b]-catTotals[a]);
   $("dashCategories").innerHTML=catRows.length ? catRows.map(c=>{
     const pct=periodTotal?Math.round(catTotals[c]/periodTotal*100):0;
-    return `<div class="dash-row"><span><span class="cat-chip">${CATEGORY_ICONS[c]}</span>${escapeHtml(c)}<span class="pct-badge">${pct}%</span></span><strong>${money(catTotals[c])}</strong></div>`;
+    return `<div class="dash-row"><span><span class="cat-chip" data-cat="${escapeHtml(c)}">${CATEGORY_ICONS[c]}</span>${escapeHtml(c)}<span class="pct-badge">${pct}%</span></span><strong>${money(catTotals[c])}</strong></div>`;
   }).join("") : '<p class="hint">Sem despesas no período.</p>';
   const payTotals=Object.fromEntries(PAYMENTS.map(p=>[p,0]));
   state.expenses.filter(inPeriod).forEach(e=>{ payTotals[e.paymentMethod]+=e.amountCents; });
@@ -537,7 +560,7 @@ function renderDashboard(){
              ...state.incomes.filter(e=>!e.received).map(e=>({...e,kind:"income"}))]
     .sort((a,b)=>a.date.localeCompare(b.date)).slice(0,6);
   $("dashDue").innerHTML=due.length ? due.map(e=>`
-    <div class="dash-row"><span>${e.kind==="income"?"💰":"💸"} ${escapeHtml(e.description)}<div class="sub">${parseDateKey(e.date).toLocaleDateString("pt-BR")} · ${e.kind==="income"?"a receber":"a pagar"}</div></span>
+    <div class="dash-row"><span><span class="cat-chip" data-cat="${escapeHtml(e.category)}" data-kind="${e.kind}">${e.kind==="income"?INCOME_ICONS[e.category]:CATEGORY_ICONS[e.category]}</span>${escapeHtml(e.description)}<div class="sub">${parseDateKey(e.date).toLocaleDateString("pt-BR")} · ${e.kind==="income"?"a receber":"a pagar"}</div></span>
     <span><strong>${money(e.amountCents)}</strong> <button type="button" class="mini-btn pay" data-due="${escapeHtml(e.id)}" data-kind="${e.kind}">✓ ${e.kind==="income"?"Receber":"Pagar"}</button></span></div>`).join("")
     : '<p class="hint">Nada pendente. 🎉</p>';
   $("dashDue").querySelectorAll("[data-due]").forEach(b=>b.addEventListener("click",()=>markPaid(b.dataset.due,b.dataset.kind)));

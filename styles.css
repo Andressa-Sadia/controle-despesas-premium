@@ -12,7 +12,7 @@ html[data-theme="dark"]{
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(900px 420px at 15% -10%,var(--primary-soft),transparent 60%),var(--bg);color:var(--text);min-height:100vh}
+body{margin:0;overflow-x:hidden;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(900px 420px at 15% -10%,var(--primary-soft),transparent 60%),var(--bg);color:var(--text);min-height:100vh}
 button,input,select{font:inherit}
 button{cursor:pointer}
 .topbar{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px clamp(16px,4vw,36px);background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
@@ -122,8 +122,9 @@ dialog form{padding:22px;display:grid;gap:15px}
 .hero{background:linear-gradient(140deg,#052e20,#0b3d2e 45%,#0f7a4d 80%,#19b978)}
 .hero-main{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:clamp(18px,5vw,44px);flex-wrap:wrap;margin:22px 0 16px}
 .hero-main .hero-total{margin:0}
-.donut-wrap{position:relative;width:132px;height:132px;flex:none}
-.donut{width:132px;height:132px;transform:rotate(-90deg)}
+.donut-wrap{position:relative;width:132px;height:132px;max-width:132px;flex:none;margin:0 auto}
+.donut{display:block;width:132px;height:132px;max-width:132px;transform:rotate(-90deg)}
+img,svg{max-width:100%}
 .donut circle{fill:none;stroke-width:13}
 .donut-bg{stroke:rgba(255,255,255,.22)}
 .donut-fg{stroke:#ffd166;stroke-linecap:round;stroke-dasharray:326.7;stroke-dashoffset:326.7;transition:stroke-dashoffset .5s ease}
@@ -166,3 +167,59 @@ html[data-theme="dark"] .dash-bar .seg-paid{background:#54d69c}
 .dash-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);align-items:center}
 .dash-row:last-child{border-bottom:0}
 .dash-row .sub{color:var(--muted);font-size:.86rem}
+
+/* ===== Guards anti-estouro ===== */
+.container,.card,.hero,.dash-chart,.expense,.dash-row{max-width:100%}
+.hero-main{max-width:100%}
+.dash-chart{overflow:hidden}
+.expense-main,.dash-row>span{min-width:0;overflow-wrap:anywhere}
+.topbar{flex-wrap:wrap}
+@media(max-width:430px){.donut-wrap,.donut{width:120px;height:120px;max-width:120px}}
+
+/* ===== Ícones de categoria (SVG) ===== */
+.cat-chip svg,.cat-icon svg{width:21px;height:21px;display:block}
+.cat-icon svg{width:24px;height:24px}
+.cat-chip,.cat-icon{color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 6px 14px rgba(16,55,36,.14)}
+[data-cat="Alimentação"]{background:linear-gradient(135deg,#f59e0b,#f97316)}
+[data-cat="Transporte"]{background:linear-gradient(135deg,#0ea5e9,#2563eb)}
+[data-cat="Moradia"]{background:linear-gradient(135deg,#8b5cf6,#6d28d9)}
+[data-cat="Contas"]{background:linear-gradient(135deg,#64748b,#334155)}
+[data-cat="Saúde"]{background:linear-gradient(135deg,#f43f5e,#e11d48)}
+[data-cat="Lazer"]{background:linear-gradient(135deg,#ec4899,#a855f7)}
+[data-cat="Compras"]{background:linear-gradient(135deg,#14b8a6,#0d9488)}
+[data-cat="Outros"]{background:linear-gradient(135deg,#94a3b8,#64748b)}
+[data-kind="income"][data-cat="Salário"]{background:linear-gradient(135deg,#0f7a4d,#19b978)}
+[data-kind="income"][data-cat="Freelance"]{background:linear-gradient(135deg,#0891b2,#0e7490)}
+[data-kind="income"][data-cat="Vendas"]{background:linear-gradient(135deg,#65a30d,#4d7c0f)}
+[data-kind="income"][data-cat="Reembolso"]{background:linear-gradient(135deg,#d97706,#b45309)}
+[data-kind="income"][data-cat="Outros"]{background:linear-gradient(135deg,#0f7a4d,#65a30d)}
+.expense.income .cat-icon{background:linear-gradient(135deg,#0f7a4d,#19b978)}
+.expense.income .cat-icon[data-cat]{background:unset}
+.expense.income .cat-icon[data-cat="Salário"]{background:linear-gradient(135deg,#0f7a4d,#19b978)}
+.expense.income .cat-icon[data-cat="Freelance"]{background:linear-gradient(135deg,#0891b2,#0e7490)}
+.expense.income .cat-icon[data-cat="Vendas"]{background:linear-gradient(135deg,#65a30d,#4d7c0f)}
+.expense.income .cat-icon[data-cat="Reembolso"]{background:linear-gradient(135deg,#d97706,#b45309)}
+.expense.income .cat-icon[data-cat="Outros"]{background:linear-gradient(135deg,#0f7a4d,#65a30d)}
+
+/* ===== Navegação: aba lateral (desktop) / ilha flutuante (mobile) ===== */
+.app-nav{position:fixed;left:18px;top:92px;z-index:25;width:216px;display:flex;flex-direction:column;gap:6px;padding:14px;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:24px;box-shadow:var(--shadow)}
+.nav-brand{display:flex;gap:10px;align-items:center;padding:4px 6px 12px;border-bottom:1px solid var(--border);margin-bottom:8px}
+.nav-brand strong{display:block;font-size:.92rem;line-height:1.2}
+.nav-brand small{color:var(--muted);font-size:.76rem}
+.app-nav button{display:flex;align-items:center;gap:11px;border:0;background:transparent;color:var(--muted);font-weight:800;text-align:left;padding:12px 13px;border-radius:15px;transition:.15s}
+.app-nav button:hover{background:var(--primary-soft);color:var(--text)}
+.app-nav button.active{background:linear-gradient(135deg,#075c39,#19b978);color:#fff;box-shadow:0 10px 22px rgba(15,122,77,.28)}
+.app-nav .nav-launch{margin-top:8px;background:var(--primary-soft);color:var(--primary);border:1px dashed color-mix(in srgb,var(--primary) 45%,transparent)}
+.app-nav .nav-launch:hover{background:linear-gradient(135deg,#075c39,#19b978);color:#fff}
+.nav-ico{width:30px;height:30px;flex:none;display:grid;place-items:center;border-radius:10px;background:color-mix(in srgb,currentColor 12%,transparent);font-size:16px}
+@media(min-width:1180px){.container{margin-left:calc(50% - 560px + 128px);width:min(1020px,calc(100% - 280px))}}
+@media(max-width:1179px){
+  .app-nav{left:50%;transform:translateX(-50%);top:auto;bottom:calc(14px + env(safe-area-inset-bottom));width:min(520px,calc(100% - 24px));flex-direction:row;align-items:stretch;gap:4px;padding:8px;border-radius:99px}
+  .nav-brand{display:none}
+  .app-nav button{flex:1;flex-direction:column;gap:3px;padding:9px 4px;border-radius:99px;font-size:.72rem;text-align:center}
+  .app-nav .nav-launch{margin-top:0}
+  .nav-ico{width:auto;height:auto;background:none;font-size:19px}
+  .container{padding-bottom:128px}
+  .fab,.fab-income{display:none}
+  #toast{bottom:118px}
+}

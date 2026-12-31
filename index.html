@@ -6,7 +6,19 @@
 <meta name="description" content="Controle de despesas pessoal, simples e premium. Seus dados ficam salvos apenas no seu navegador.">
 <title>Controle de Despesas</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💰</text></svg>">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=4">
+<style>
+/* Crítico inline: protege a rosca mesmo se um styles.css antigo estiver em cache */
+html,body{overflow-x:hidden}
+img,svg{max-width:100%}
+.hero-main{display:flex;align-items:center;justify-content:center;gap:clamp(18px,5vw,44px);flex-wrap:wrap;max-width:100%}
+.donut-wrap{position:relative;width:132px;height:132px;max-width:132px;flex:none;margin:0 auto}
+.donut{display:block;width:132px;height:132px;max-width:132px;transform:rotate(-90deg)}
+.donut circle{fill:none;stroke-width:13}
+.donut-bg{stroke:rgba(255,255,255,.22)}
+.donut-fg{stroke:#ffd166;stroke-linecap:round;stroke-dasharray:326.7;stroke-dashoffset:326.7}
+.donut-center{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+</style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0b3d2e">
 <meta name="mobile-web-app-capable" content="yes">
@@ -25,11 +37,14 @@
   </div>
 </header>
 
+<nav class="app-nav" aria-label="Navegação principal">
+  <div class="nav-brand"><span class="brand-icon" aria-hidden="true">💰</span><div><strong>Controle de Despesas</strong><small>Seu dinheiro, organizado</small></div></div>
+  <button type="button" data-nav="month" class="active"><span class="nav-ico">📅</span><span>Mês</span></button>
+  <button type="button" data-nav="dashboard"><span class="nav-ico">📊</span><span>Dashboard</span></button>
+  <button type="button" data-nav="receitas"><span class="nav-ico">💰</span><span>Receitas</span></button>
+  <button type="button" data-nav="lancar" class="nav-launch"><span class="nav-ico">＋</span><span>Lançar gasto</span></button>
+</nav>
 <main class="container">
-  <nav class="view-toggle" aria-label="Alternar visualização">
-    <button type="button" id="viewMonthBtn" class="active">📅 Mês</button>
-    <button type="button" id="viewDashBtn">📊 Dashboard</button>
-  </nav>
   <div id="monthView">
   <section class="hero" aria-label="Resumo do mês">
     <div class="month-nav">
@@ -39,7 +54,7 @@
     </div>
     <div class="hero-main">
       <div class="donut-wrap" aria-label="Percentual de despesas pagas">
-        <svg class="donut" viewBox="0 0 120 120"><circle class="donut-bg" cx="60" cy="60" r="52"/><circle class="donut-fg" id="donutFg" cx="60" cy="60" r="52"/></svg>
+        <svg class="donut" width="132" height="132" viewBox="0 0 120 120" aria-hidden="true"><circle class="donut-bg" cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="13"/><circle class="donut-fg" id="donutFg" cx="60" cy="60" r="52" fill="none" stroke="#ffd166" stroke-width="13" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg>
         <div class="donut-center"><strong id="donutPct">0%</strong><small>pago</small></div>
       </div>
       <div class="hero-total"><small>Despesas do mês</small><strong id="monthTotal">R$ 0,00</strong><span id="monthCount">Nenhum lançamento</span>
@@ -132,6 +147,18 @@
       <article class="card"><div class="card-head"><h2>Próximos vencimentos</h2></div><div id="dashDue"></div></article>
     </section>
   </section>
+  <section id="receitasView" hidden aria-label="Receitas e contas a receber">
+    <article class="card dash-hero">
+      <div class="card-head"><h2>💰 Receitas / Contas a receber</h2><button class="btn btn-primary" id="recNewBtn" type="button">＋ Receita</button></div>
+      <div class="dash-stats">
+        <div class="dash-stat"><small>Receitas do mês</small><strong id="recTotal">R$ 0,00</strong></div>
+        <div class="dash-stat"><small>✅ Recebido</small><strong id="recReceived">R$ 0,00</strong></div>
+        <div class="dash-stat"><small>⏳ A receber</small><strong id="recPending">R$ 0,00</strong></div>
+      </div>
+      <p class="hint">Mostrando as receitas do mês selecionado e tudo que ainda está a receber.</p>
+      <div id="receitasList"></div>
+    </article>
+  </section>
   <footer>Feito para abrir, lançar e seguir o dia. 💚</footer>
 </main>
 
@@ -179,7 +206,7 @@
 </dialog>
 
 <div id="toast" role="status" aria-live="polite"></div>
-<script src="app.js"></script>
+<script src="app.js?v=4"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script>
 </body>
 </html>
